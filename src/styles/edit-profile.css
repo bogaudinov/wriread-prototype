@@ -1,0 +1,205 @@
+.edit-profile {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  position: relative;
+}
+
+/* ─── Header ─── */
+.edit-profile__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px 8px 16px;
+  background: var(--bg-card);
+  position: relative;
+}
+.edit-profile__cancel {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  min-width: 52px;
+}
+.edit-profile__title {
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.edit-profile__save {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-width: 52px;
+}
+
+/* ─── Scroll ─── */
+.edit-profile__scroll {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 16px 40px;
+}
+.edit-profile__scroll::-webkit-scrollbar { display: none; }
+
+/* ─── Photo ─── */
+.edit-profile__photo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0 28px;
+}
+.edit-profile__avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background-image: url('https://i.pravatar.cc/150?img=47');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.edit-profile__camera {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg);
+}
+.edit-profile__photo-hint {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* ─── Section ─── */
+.edit-profile__section {
+  margin-bottom: 24px;
+}
+.edit-profile__section-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+/* ─── Group card ─── */
+.edit-profile__group {
+  background: var(--bg-card);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.edit-profile__group--padded {
+  padding: 14px 16px;
+}
+
+/* ─── Field ─── */
+.edit-profile__field {
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.edit-profile__field--last {
+  border-bottom: none;
+}
+.edit-profile__field-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  margin-bottom: 5px;
+}
+.edit-profile__input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  padding: 0;
+  line-height: 1.4;
+}
+.edit-profile__input::placeholder {
+  color: var(--muted);
+  opacity: 0.55;
+}
+.edit-profile__textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  padding: 0;
+  resize: none;
+}
+.edit-profile__textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.55;
+}
+.edit-profile__counter {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ─── Select row (Роль / Пол) ─── */
+.edit-profile__select-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 14px 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  transition: background 0.1s ease;
+}
+.edit-profile__select-row--last { border-bottom: none; }
+.edit-profile__select-row:active { background: var(--bg); }
+
+.edit-profile__select-label {
+  flex: 1;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-align: left;
+}
+.edit-profile__select-value {
+  font-size: 14px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+}
+.edit-profile__select-row svg { color: var(--muted); flex: 0 0 auto; }
+

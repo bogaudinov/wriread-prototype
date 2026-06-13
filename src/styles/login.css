@@ -1,0 +1,24 @@
+/* Иконка слева внутри поля */
+.input__icon {
+  position: absolute;
+  left: 16px;
+  color: var(--muted);
+  display: flex;
+  pointer-events: none;
+}
+.input--with-icon { padding-left: 46px; }
+
+/* Строка «Пароль … Забыли пароль?» */
+.field__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.field__row .field__label { margin-bottom: 0; }
+
+.link-soft {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}

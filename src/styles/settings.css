@@ -1,0 +1,179 @@
+.settings {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* ─── Header ─── */
+.settings__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px var(--px) 8px 6px;
+  background: var(--bg-card);
+  position: relative;
+}
+.settings__back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+.settings__title {
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* ─── Scroll ─── */
+.settings__scroll {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 18px var(--px) 24px;
+  background: var(--bg-elevated);
+}
+.settings__scroll::-webkit-scrollbar { display: none; }
+
+/* Группы карточек — мягкая тень (вариант D) */
+.settings__group,
+.settings__user-card {
+  box-shadow: var(--shadow-soft);
+}
+
+/* ─── User card ─── */
+.settings__user-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px 14px 14px;
+  background: var(--bg-card);
+  border-radius: var(--r-md);
+  margin-bottom: 24px;
+  text-align: left;
+}
+.settings__user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-image: url('https://i.pravatar.cc/150?img=47');
+  background-size: cover;
+  background-position: center;
+  flex: 0 0 auto;
+}
+.settings__user-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.settings__user-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.settings__user-handle {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.settings__user-bio {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.settings__user-card svg {
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+/* ─── Section ─── */
+.settings__section {
+  margin-bottom: 24px;
+}
+.settings__section-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+/* ─── Group card ─── */
+.settings__group {
+  background: var(--bg-card);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+/* ─── Row ─── */
+.settings__row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px var(--px);
+  text-align: left;
+  transition: background 0.12s ease;
+}
+.settings__row:not(:last-child) {
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.settings__row:active { background: var(--bg); }
+
+.settings__row-icon {
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.settings__row-label {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.settings__row-value {
+  font-size: 14px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+}
+.settings__row svg:last-child {
+  color: var(--muted);
+  flex: 0 0 auto;
+  margin-left: 2px;
+}
+
+/* ─── Logout ─── */
+.settings__logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: var(--bg-card);
+  color: #c0392b;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  margin-top: 8px;
+  transition: background 0.12s ease;
+}
+.settings__logout:active { background: var(--line); }

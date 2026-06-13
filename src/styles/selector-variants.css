@@ -1,0 +1,157 @@
+.sv {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.sv__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px 8px 6px;
+  background: var(--bg-card);
+  position: relative;
+}
+.sv__back {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink);
+}
+.sv__title {
+  font-size: 15px; font-weight: 600;
+  font-family: var(--font-sans);
+  position: absolute; left: 50%; transform: translateX(-50%);
+}
+
+.sv__scroll {
+  flex: 1; overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 16px 40px;
+}
+.sv__scroll::-webkit-scrollbar { display: none; }
+
+/* ─── Variant label ─── */
+.sv__label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  margin: 24px 0 8px 4px;
+}
+.sv__label:first-child { margin-top: 8px; }
+
+/* ─── Card wrapper ─── */
+.sv__card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.sv__field-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  margin-bottom: 10px;
+}
+.sv__field-label--mt { margin-top: 18px; }
+
+/* ══════════════════════════════════════
+   Вариант 1 — Строки с галочкой
+══════════════════════════════════════ */
+.sv__check-group {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.sv__check-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: background 0.1s ease;
+}
+.sv__check-row:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+.sv__check-row:active { background: var(--bg); }
+.sv__check-row.is-active {
+  font-weight: 500;
+}
+.sv__check-row.is-active svg {
+  color: var(--ink);
+}
+.sv__check-row svg { color: transparent; }
+
+/* ══════════════════════════════════════
+   Вариант 2 — Outlined pills
+══════════════════════════════════════ */
+.sv__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sv__pill {
+  padding: 9px 20px;
+  border-radius: var(--r-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  border: 1.5px solid var(--line);
+  color: var(--ink-soft);
+  background: transparent;
+  transition: all 0.15s ease;
+}
+.sv__pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-dark);
+}
+
+/* ══════════════════════════════════════
+   Вариант 3 — Sliding segmented control
+══════════════════════════════════════ */
+.sv__seg-wrap {
+  position: relative;
+  display: flex;
+  background: var(--bg);
+  border-radius: var(--r-pill);
+  padding: 3px;
+  height: 40px;
+}
+.sv__seg-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  background: var(--bg-card);
+  border-radius: var(--r-pill);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  transition: transform 0.22s cubic-bezier(.4,0,.2,1);
+  pointer-events: none;
+}
+.sv__seg-btn {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--muted);
+  border-radius: var(--r-pill);
+  transition: color 0.18s ease;
+}
+.sv__seg-btn.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}

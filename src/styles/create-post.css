@@ -1,0 +1,365 @@
+.create {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  position: relative;
+}
+
+/* ─── Header ─── */
+.create__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px 8px;
+}
+
+.create__cancel {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  font-family: var(--font-sans);
+}
+
+.create__save-popover {
+  position: absolute;
+  bottom: 86px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  z-index: 20;
+  background: rgba(17, 17, 17, 0.78);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  padding: 7px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.create__save-popover.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.create__publish-btn {
+  height: 36px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--muted);
+  border-radius: var(--r-pill);
+  transition: color 0.18s, background 0.18s;
+}
+.create__publish-btn.is-active {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+/* ─── Scroll ─── */
+.create__scroll {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.create__scroll::-webkit-scrollbar { display: none; }
+
+/* ─── Cover add button ─── */
+.create__cover-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 16px 4px;
+  width: calc(100% - 32px);
+  padding: 18px;
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  background: transparent;
+  transition: background 0.1s;
+}
+.create__cover-add:active { background: var(--bg-elevated); }
+
+/* ─── Cover image ─── */
+.create__cover {
+  position: relative;
+  width: 100%;
+}
+.create__cover-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+.create__cover-remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+/* ─── Content area ─── */
+.create__content {
+  padding: 16px 20px 32px;
+}
+
+/* ─── Genre rubric (above title) ─── */
+.create__rubric {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  margin-bottom: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+}
+/* Жанр не выбран — приглушённый placeholder */
+.create__rubric--empty {
+  color: var(--line);
+}
+
+/* ─── Title ─── */
+.create__title {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  padding: 0 0 16px;
+  resize: none;
+  overflow: hidden;
+}
+.create__title::placeholder { color: var(--muted); opacity: 0.5; }
+
+/* ─── Body ─── */
+.create__body {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  resize: none;
+  min-height: 200px;
+  padding: 0;
+}
+.create__body::placeholder { color: var(--muted); }
+
+/* ─── Bottom toolbar ─── */
+.create__toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 4px 8px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-card);
+}
+
+.create__tool-btn {
+  flex: 1;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  border-radius: var(--r-sm);
+  transition: color 0.12s;
+}
+.create__tool-btn:active { color: var(--ink); }
+.create__tool-btn.is-active { color: var(--ink); }
+
+.create__tool-divider {
+  width: 1.5px;
+  height: 20px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+/* ─── Cover shimmer (AI generation) ─── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.create__cover-shimmer {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(
+    90deg,
+    #F0EDE8 25%,
+    #E8E5DF 50%,
+    #F0EDE8 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.create__cover-shimmer-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #A8A09A;
+  font-family: var(--font-sans);
+}
+
+/* ─── AI popup (нет текста) ─── */
+.ai-popup-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 350;
+}
+.ai-popup {
+  width: calc(100% - 48px);
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 24px 20px 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+.ai-popup__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  margin-bottom: 8px;
+}
+.ai-popup__text {
+  font-size: 14px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.ai-popup__ok {
+  width: 100%;
+  padding: 13px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  background: var(--ink);
+  color: var(--on-dark);
+  text-align: center;
+}
+
+/* ─── Draft rows (inside BottomSheet.Group) ─── */
+.create__draft-row {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  transition: background 0.1s;
+}
+.create__draft-row:active { background: #F5F2ED; }
+.create__draft-row:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 18px;
+  right: 0;
+  height: 1px;
+  background: rgba(0,0,0,0.07);
+}
+.create__draft-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.create__draft-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.create__draft-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-family: var(--font-sans);
+}
+.create__draft-genre,
+.create__draft-date {
+  color: var(--muted);
+}
+.create__draft-genre::after {
+  content: ' ·';
+}
+.create__draft-preview {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Scroll-контейнеры с закруглёнными краями ─── */
+/* Используется в: жанры, черновики — любой скроллируемый BottomSheet.Group */
+.genre-scroll,
+.drafts-scroll {
+  overflow-y: auto;
+  border-radius: 14px;   /* клипует содержимое по скруглённым углам */
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 10px;
+}
+.genre-scroll  { max-height: 320px; }
+.drafts-scroll { max-height: 280px; }
+.genre-scroll::-webkit-scrollbar,
+.drafts-scroll::-webkit-scrollbar { display: none; }
+/* Группа внутри не добавляет внешний отступ */
+.genre-scroll  > .sheet__group,
+.drafts-scroll > .sheet__group { margin-bottom: 0; }
+
+/* Cancel alert теперь использует стандартный BottomSheet — кастомный CSS удалён */

@@ -1,0 +1,251 @@
+.profile {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+}
+
+.profile__scroll {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--bg-card);
+}
+.profile__scroll::-webkit-scrollbar { display: none; }
+
+/* Шапка */
+.profile__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px var(--px) 4px;
+}
+.profile__topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: -8px;
+}
+.profile__share-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+.profile__logo { font-size: 20px; font-weight: 600; color: var(--ink-soft); }
+.profile__back-btn {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  margin-left: -6px;
+}
+
+/* Карточка профиля */
+.profile__card {
+  margin: 4px 0 0;
+  padding: 12px var(--px) 16px;
+}
+
+/* Верхняя строка: имя+username слева, аватар справа */
+.profile__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.profile__left { flex: 1; min-width: 0; }
+
+.profile__name {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  color: var(--ink-soft);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  margin-bottom: 2px;
+}
+
+.profile__username {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.profile__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 64px;
+}
+
+/* Счётчики — inline строка */
+.profile__stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 14px;
+  margin-bottom: 18px;
+  flex-wrap: nowrap;
+}
+.profile__stats b { font-weight: 600; color: var(--ink-soft); }
+.profile__stats-dot { color: var(--muted); }
+
+.profile__bio {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.profile__link {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-sans);
+}
+
+/* Жанры — текстовая строка */
+.profile__genres {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Кнопки Редактировать / Поделиться */
+.profile__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 0;
+}
+.profile__action-btn {
+  flex: 1;
+  height: 38px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--bg-input);
+  border: none;
+  transition: background 0.12s ease;
+}
+.profile__action-btn:active {
+  background: var(--line);
+}
+
+.profile__subscribe {
+  width: 100%;
+  height: 38px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--on-dark);
+  margin-top: 0;
+  transition: background 0.15s ease;
+}
+.profile__subscribe.is-subscribed {
+  background: var(--bg-input);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* Табы */
+.profile__tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  padding: 0 var(--px);
+}
+.profile__tab {
+  flex: 1;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+  position: relative;
+}
+.profile__tab.is-active { color: var(--ink); font-weight: 600; }
+.profile__tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2.5px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+}
+
+/* Список постов (переиспользуем .post из feed.css) */
+.profile__posts .post__time-inline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.post__time-sep {
+  opacity: 0.5;
+}
+
+/* Empty state */
+.profile__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 32px;
+  text-align: center;
+  gap: 8px;
+}
+.profile__empty-icon { color: var(--muted); margin-bottom: 6px; }
+.profile__empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.profile__empty-sub {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 220px;
+}
+.profile__empty-cta {
+  margin-top: 12px;
+  padding: 10px 22px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--on-dark);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+/* Кнопка (...) на посте */
+.post__more-btn {
+  margin-left: auto;
+  align-self: flex-start !important;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 24px;
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+

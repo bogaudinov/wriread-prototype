@@ -1,0 +1,85 @@
+:root {
+  /* Палитра — нейтральный белый минимализм */
+  --bg: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f5f5f5;
+  --bg-elevated: #fafafa;
+
+  --ink: #111111;        /* основной текст / тёмные кнопки */
+  --ink-soft: #333333;
+  --muted: #777777;      /* вторичный текст, подсказки */
+  --line: #E8E8E8;       /* разделители, бордеры */
+
+  --accent: #1a1a1a;     /* primary action = ink (dark buttons) */
+  --on-dark: #ffffff;
+
+  /* Пастельные теги/жанры (из дизайн-системы) */
+  --tag-1: #edf2f8;      /* голубой */
+  --tag-2: #e8ede9;      /* шалфей */
+  --tag-3: #ede8f2;      /* лаванда */
+  --tag-4: #f5efe6;      /* крем */
+
+  /* Типографика */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Отступы по краям */
+  --px: 12px;
+
+  /* Радиусы и тени */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 1px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* ─── Dark mode ─── */
+.dark {
+  --bg:          #111111;
+  --bg-card:     #161616;
+  --bg-input:    #222222;
+  --bg-elevated: #1e1e1e;
+  --ink:         #f0ede8;
+  --ink-soft:    #c8c0b0;
+  --muted:       #888888;
+  --line:        #2a2a2a;
+  --accent:      #f0ede8;
+  --on-dark:     #111111;
+  --tag-1:       #1a2030;
+  --tag-2:       #182018;
+  --tag-3:       #1e1828;
+  --tag-4:       #251e14;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: #e8e8e8;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

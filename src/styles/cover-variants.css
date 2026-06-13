@@ -1,0 +1,165 @@
+.cv {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+}
+
+.cv__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px 8px 6px;
+  background: var(--bg-card);
+  position: relative;
+}
+.cv__back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+.cv__title {
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.cv__list {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 0 32px;
+}
+.cv__list::-webkit-scrollbar { display: none; }
+
+.cv__item {
+  padding: 24px 20px;
+}
+.cv__label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+.cv__divider {
+  height: 1px;
+  background: var(--line);
+}
+
+/* ─── Variant 1: Thin border zone ─── */
+.cv1__cover {
+  width: 100%;
+  height: 120px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: var(--font-sans);
+}
+
+/* ─── Variant 2: Inline text row ─── */
+.cv2__cover {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: var(--font-sans);
+}
+.cv2__line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin-bottom: 14px;
+}
+
+/* ─── Variant 3: Borderless soft zone ─── */
+.cv3__cover {
+  width: 100%;
+  height: 120px;
+  border-radius: 10px;
+  background: #f6f3ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: var(--font-sans);
+}
+
+/* ─── Variant 4: Circle icon ─── */
+.cv4__cover {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-family: var(--font-sans);
+}
+.cv4__circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+/* ─── Variant 5: Text link ─── */
+.cv5__cover {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  padding: 4px 0;
+}
+.cv5__plus {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* ─── Variant 6: Input-row style ─── */
+.cv6__cover {
+  width: 100%;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+  font-family: var(--font-sans);
+}

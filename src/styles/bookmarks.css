@@ -1,0 +1,94 @@
+.bookmarks {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+}
+
+.bookmarks__header {
+  flex: 0 0 auto;
+  padding: 6px var(--px) 0;
+}
+.bookmarks__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.bookmarks__title {
+  font-size: 28px;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo.bookmarks__title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.5px; }
+.bookmarks__count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+}
+
+.bookmarks__tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 12px;
+}
+.bookmarks__tabs::-webkit-scrollbar { display: none; }
+
+.bookmarks__tab {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: 1.5px solid var(--line);
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.bookmarks__tab.is-active {
+  background: var(--ink);
+  color: var(--on-dark);
+  border-color: var(--ink);
+}
+
+.bookmarks__list {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.bookmarks__list::-webkit-scrollbar { display: none; }
+
+/* Заполненная закладка */
+.act--saved { color: var(--ink); }
+
+/* Пустое состояние */
+.bookmarks__empty-cta {
+  margin-top: 14px;
+  padding: 10px 22px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--on-dark);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+.bookmarks__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  color: var(--muted);
+  font-size: 14px;
+  padding-bottom: 60px;
+}

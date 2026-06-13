@@ -1,0 +1,73 @@
+@keyframes sk-shimmer {
+  0%   { background-position: -600px 0 }
+  100% { background-position:  600px 0 }
+}
+
+.sk {
+  background: linear-gradient(
+    90deg,
+    var(--line)        25%,
+    var(--bg-elevated) 50%,
+    var(--line)        75%
+  );
+  background-size: 1200px 100%;
+  animation: sk-shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--r-sm);
+  flex-shrink: 0;
+}
+.sk-circle { border-radius: 50% !important; }
+
+/* ── Post card skeleton ── */
+.sk-post {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.sk-post__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sk-post__meta { flex: 1; }
+.sk-thumb-full {
+  width: 100%;
+  height: 130px;
+  margin-top: 12px;
+  border-radius: var(--r-md);
+  background: linear-gradient(
+    90deg,
+    var(--line) 25%, var(--bg-elevated) 50%, var(--line) 75%
+  );
+  background-size: 1200px 100%;
+  animation: sk-shimmer 1.5s ease-in-out infinite;
+}
+.sk-post__actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+/* ── Profile header skeleton ── */
+.sk-profile {
+  padding: 12px 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.sk-profile__row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.sk-profile__stats {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+}
+.sk-profile__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sk-profile__btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}

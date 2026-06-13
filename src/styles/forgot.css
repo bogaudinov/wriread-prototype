@@ -1,0 +1,59 @@
+.forgot .btn--ghost { margin-bottom: 22px; }
+
+/* ─── Success state ─── */
+.forgot__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 32px 0 28px;
+  gap: 12px;
+}
+.forgot__success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.forgot__note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.forgot__resend {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  background: none;
+  font-family: var(--font-sans);
+  width: 100%;
+  text-align: center;
+  transition: color 0.12s ease;
+}
+.forgot__resend:not([disabled]) { color: var(--ink); }
+.forgot__resend[disabled] { cursor: default; }
+
+.info-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: var(--tag-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.info-note__icon {
+  flex: 0 0 auto;
+  color: var(--ink-soft);
+  margin-top: 1px;
+}
+.info-note p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
